@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JS Event Loop Visualizer</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ========== TOP: CODE EDITOR + RUNTIME DIAGRAM ========== -->
+  <div class="top-section">
+
+    <!-- Code Editor (left) -->
+    <div class="editor-panel">
+      <div class="editor-titlebar">
+        <span class="dot red"></span>
+        <span class="dot amber"></span>
+        <span class="dot green"></span>
+        <span class="editor-title">script.js</span>
+        <div class="editor-controls">
+          <button id="btn-run" class="btn btn-primary">▶ Run</button>
+          <button id="btn-step" class="btn btn-secondary" disabled>Step →</button>
+          <button id="btn-reset" class="btn btn-ghost">↺</button>
+        </div>
+      </div>
+      <textarea id="code-input" spellcheck="false">// Try some async code!
+console.log("Start");
+
+setTimeout(() => {
+  console.log("Timeout");
+}, 1000);
+
+Promise.resolve().then(() => {
+  console.log("Promise");
+});
+
+console.log("End");
+</textarea>
+      <div class="speed-row">
+        <span>Speed</span>
+        <input type="range" id="speed" min="200" max="2000" value="800" step="100"/>
+        <span id="speed-val">normal</span>
+      </div>
+    </div>
+
+    <!-- Runtime Diagram (right) -->
+    <div class="runtime-panel">
+      <div class="runtime-title">JAVASCRIPT RUNTIME</div>
+
+      <div class="runtime-grid">
+
+        <!-- Call Stack -->
+        <div class="rt-box box-callstack" id="box-callstack">
+          <div class="rt-box-title">Call Stack</div>
+          <div class="stack-area" id="callstack">
+            <div class="empty-msg">Empty</div>
+          </div>
+        </div>
+
+        <!-- Web APIs -->
+        <div class="rt-box box-webapis">
+          <div class="rt-box-title">Web APIs</div>
+          <div class="webapi-grid">
+            <span class="api-tag">fetch</span>
+            <span class="api-tag">setTimeout</span>
+            <span class="api-tag">URL</span>
+            <span class="api-tag">localStorage</span>
+            <span class="api-tag">sessionStorage</span>
+            <span class="api-tag">HTMLDivElement</span>
+            <span class="api-tag">document</span>
+            <span class="api-tag">indexedDB</span>
+            <span class="api-tag">XMLHttpRequest</span>
+          </div>
+          <div class="api-more">Many more…</div>
+        </div>
+
+        <!-- Event Loop -->
+        <div class="rt-box box-eventloop" id="loop-box">
+          <div class="rt-box-title">Event Loop</div>
+          <div class="loop-ring" id="loop-ring">
+            <svg viewBox="0 0 60 60" width="52" height="52">
+              <path id="loop-arrow" d="M30 8 A22 22 0 1 1 9 30" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="6,24 9,34 16,28" fill="var(--teal)"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Task Queue -->
+        <div class="rt-box box-taskqueue" id="box-taskqueue">
+          <div class="rt-box-title">Task Queue</div>
+          <div class="queue-area horizontal" id="task-queue">
+            <div class="empty-msg">Empty</div>
+          </div>
+        </div>
+
+        <!-- Microtask Queue -->
+        <div class="rt-box box-microtask" id="box-microtask">
+          <div class="rt-box-title">Microtask Queue</div>
+          <div class="queue-area horizontal" id="microtask-queue">
+            <div class="empty-msg">Empty</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Status bar -->
+      <div id="status-bar">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Ready — press Run to start</span>
+        <span id="step-count"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== BOTTOM: CONSOLE ========== -->
+  <div class="bottom-section">
+    <div class="console-panel">
+      <div class="console-titlebar">
+        <span class="console-title">console</span>
+        <button id="btn-clear-console" class="btn-tiny">clear</button>
+      </div>
+      <div id="console-output"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
